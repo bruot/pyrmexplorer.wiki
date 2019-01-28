@@ -33,6 +33,13 @@ If they are not installed already, you can install them for example with pip, by
 
 `pip install wand`
 
+Wand also requires Ghostscript (32-bit version) to be installed and to be in your PATH variable. For Windows, download and install it from [here](https://www.ghostscript.com/). Then run the Windows PowerShell from the start menu and execute
+
+`[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Program Files (x86)\gs\gs9.26\bin\",
+[EnvironmentVariableTarget]::User)`
+
+(replacing "9.26" by the version you just installed).
+
 
 ### Installation
 
@@ -55,6 +62,11 @@ This should display the contents of the tablet in a browser. If not, check the f
 Once you can access your tablet in a web browser, you can start rMExplorer by launching it by typing in a command prompt (in the pyrmexplorer folder), `python rmexplorer`.
 
 ## Common issues
+
+### wand.exceptions.DelegateError: FailedToExecuteCommand `"gswin32c.exe"
+
+If you get an error containing the text above (or similar) when exporting as PNG, it means that Wand cannot find your Ghostscript executable. Check out the install notes for how to install it.
+
 
 ### Timeout when launching rMExplorer
 
