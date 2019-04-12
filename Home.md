@@ -28,6 +28,7 @@ The program depends on the following Python packages:
 * PyQt5
 * pycryptodomex
 * paramiko
+* password_strength
 * Wand
 
 If they are not installed already, you can install them for example with pip, by executing:
