@@ -1,4 +1,4 @@
-# pyrmexplorer: GUI explorer for Remarkable tablets
+# rMExplorer: explorer GUI for Remarkable tablets
 
 ![Remarkable tablet](https://www.bruot.org/hp/pyrmexplorer/pics/tablet.jpg)
 
