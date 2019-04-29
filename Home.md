@@ -33,15 +33,18 @@ The program depends on the following Python packages:
 
 If they are not installed already, you can install them for example with pip, by executing:
 
-`pip install pyqt5 pycryptodomex paramiko wand`
+`pip install pyqt5 pycryptodomex paramiko password_strength wand`
 
-Wand also requires Ghostscript (32-bit version) to be installed and to be in your PATH variable. For Windows, download and install it from [here](https://www.ghostscript.com/). Then run the Windows PowerShell from the start menu and execute
+Wand also requires Ghostscript (32-bit version) and ImageMagick to be installed and to be in your PATH variable.
+
+Download and install Ghostscript from [here](https://www.ghostscript.com/). Then run the Windows PowerShell from the start menu and execute
 
 `[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Program Files (x86)\gs\gs9.26\bin\",
 [EnvironmentVariableTarget]::User)`
 
 (replacing "9.26" by the version you just installed).
 
+Then, download and install ImageMagick following [these instructions](http://docs.wand-py.org/en/latest/guide/install.html#install-imagemagick-on-windows).  During the installation process, keep all the proposed options to their default values.
 
 ### Installation
 
