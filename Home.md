@@ -17,11 +17,43 @@ At the moment, the following features are available (with the connection type th
 
 ## Installation
 
-### Prerequisites
-
 pyrmexplorer should run on many systems although it has only be tested on Windows 10 and Debian 9 (Stretch).
 
-pyrmexplorer is written in Python 3. Therefore, make sure you have a working Python 3 environment. You can for example use [Anaconda](https://www.anaconda.com/).
+It is written in Python 3, but for Windows, standalone binaries that do not require you to have Python are also provided. To install and use rMExplorer, you can therefore either:
+
+* Install prerequisites, download and extract one of the binary installs and launch `rmexplorer.exe` (**Method 1**)
+* Install prerequisites, download the source code, install some dependencies and launch it with Python (**Method 2**)
+
+The steps below are for Windows; for other systems, I let you figure it out.
+
+
+### Prerequisites
+
+rMExplorer uses Python's Wand module. And Wand requires Ghostscript (32-bit version) and ImageMagick to be installed and to be in your PATH variable.
+
+Download and install Ghostscript from [here](https://www.ghostscript.com/). Then run the Windows PowerShell from the start menu and execute
+
+`[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Program Files (x86)\gs\gs9.26\bin\",
+[EnvironmentVariableTarget]::User)`
+
+(replacing "9.26" by the version you just installed).
+
+Then, download and install ImageMagick following [these instructions](http://docs.wand-py.org/en/latest/guide/install.html#install-imagemagick-on-windows).  During the installation process, keep all the proposed options to their default values.
+
+Now, follow the steps of either method 1 or 2.
+
+
+### Method 1: Install and use rMExplorer binaries
+
+* Download the appropriate zip file in the [Releases page](https://github.com/bruot/pyrmexplorer/releases)
+* Unzip it
+
+rMExplorer can then be launched by executing `rmexplorer.exe`.
+
+
+### Method 2: Run source with Python 3
+
+Make sure you have a working Python 3 distribution. You can for example use [Anaconda](https://www.anaconda.com/distribution/).
 
 The program depends on the following Python packages:
 
@@ -35,25 +67,18 @@ If they are not installed already, you can install them for example with pip, by
 
 `pip install pyqt5 pycryptodomex paramiko password_strength wand`
 
-Wand also requires Ghostscript (32-bit version) and ImageMagick to be installed and to be in your PATH variable.
+For Anaconda, I recommend instead to install some of the packages with conda and the rest with pip:
 
-Download and install Ghostscript from [here](https://www.ghostscript.com/). Then run the Windows PowerShell from the start menu and execute
+`conda install pyqt pycryptodomex paramiko`
 
-`[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Program Files (x86)\gs\gs9.26\bin\",
-[EnvironmentVariableTarget]::User)`
+`pip install password_strength wand`
 
-(replacing "9.26" by the version you just installed).
-
-Then, download and install ImageMagick following [these instructions](http://docs.wand-py.org/en/latest/guide/install.html#install-imagemagick-on-windows).  During the installation process, keep all the proposed options to their default values.
-
-### Installation
-
-Just download and extract the latest release on the [releases page](https://github.com/bruot/pyrmexplorer/releases).
+Download the source code of the latest release. Go to the `pyrmexplorer` directory. rMExporer can be launched with `python -m rmexplorer`.
 
 
 ## Using rMExplorer
 
-Before starting rMExplorer for the first time, connect your tablet via USB and check that you can access its web interface by accessing the following page:
+Before launching rMExplorer, connect your tablet via USB and check that you can access its web interface by accessing the following page:
 
 [http://10.11.99.1/](http://10.11.99.1/)
 
@@ -64,7 +89,8 @@ This should display the contents of the tablet in a browser. If not, check the f
 * Check the IP address at which the tablet can be accessed. On the tablet, go to rM\About. In the column on the right that starts with "Copyright notices", scroll down to the bottom and check the IP address displayed. If it is not 10.11.99.1, try to access the address you obtained. If this works, you can launch rMExplorer and change the address in Devices\Settings.
 * On Unix systems, you may need to set up your computer IP address on the network interface created by plugging in the tablet. Type `ip link show`. This lists the available network interfaces. Among interfaces named as `lo`, `eth0`..., you should find one with a long name such as `enp0s20u9u1`. To activate the interface you found above, type `ip link set dev enp0s20u9u1 up`. Finally, set the computer's IP on this interface with `ip addr add 10.11.99.3/24 dev enp0s20u9u1`.
 
-Once you can access your tablet in a web browser, you can start rMExplorer by launching it by typing in a command prompt (in the pyrmexplorer folder), `python -m rmexplorer`.
+Once you can access your tablet in a web browser, you can start rMExplorer by launching it with rmexplorer.exe or by typing in a command prompt (in the pyrmexplorer folder), `python -m rmexplorer`.
+
 
 ## Common issues
 
