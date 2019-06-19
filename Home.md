@@ -64,7 +64,7 @@ This should display the contents of the tablet in a browser. If not, check the f
 * Check the IP address at which the tablet can be accessed. On the tablet, go to rM\About. In the column on the right that starts with "Copyright notices", scroll down to the bottom and check the IP address displayed. If it is not 10.11.99.1, try to access the address you obtained. If this works, you can launch rMExplorer and change the address in Devices\Settings.
 * On Unix systems, you may need to set up your computer IP address on the network interface created by plugging in the tablet. Type `ip link show`. This lists the available network interfaces. Among interfaces named as `lo`, `eth0`..., you should find one with a long name such as `enp0s20u9u1`. To activate the interface you found above, type `ip link set dev enp0s20u9u1 up`. Finally, set the computer's IP on this interface with `ip addr add 10.11.99.3/24 dev enp0s20u9u1`.
 
-Once you can access your tablet in a web browser, you can start rMExplorer by launching it by typing in a command prompt (in the pyrmexplorer folder), `python rmexplorer`.
+Once you can access your tablet in a web browser, you can start rMExplorer by launching it by typing in a command prompt (in the pyrmexplorer folder), `python -m rmexplorer`.
 
 ## Common issues
 
